@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducationPro — Образовательный портал</title>
+    <meta name="description" content="Демонстрационный экзамен">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://educationpro.ru/">
+    <style>
+        /* ===== ГЛОБАЛЬНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            line-height: 1.6;
+            color: #1e1e2f;
+            background: #f4f6fc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== ШАПКА И МЕНЮ ===== */
+        header {
+            background: linear-gradient(135deg, #2d1b69 0%, #4a2c8a 100%);
+            color: #fff;
+            padding: 18px 0;
+            box-shadow: 0 8px 20px rgba(45, 27, 105, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo img {
+            height: 42px;
+            width: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .logo span {
+            color: #f7c948;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #f0edff;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 40px;
+            transition: all 0.25s ease;
+            font-weight: 500;
+            display: block;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        nav ul li a.active {
+            background: #f7c948;
+            color: #2d1b69;
+            box-shadow: 0 4px 12px rgba(247, 201, 72, 0.4);
+        }
+
+        /* ===== СТРАНИЦЫ (вкладки) ===== */
+        .page {
+            display: none;
+            padding: 50px 0 30px;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== ОБЩИЕ ЭЛЕМЕНТЫ ===== */
+        h1 {
+            font-size: 38px;
+            color: #2d1b69;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #2d1b69;
+            margin: 36px 0 20px;
+            font-weight: 600;
+            position: relative;
+        }
+        h2:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #f7c948;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+
+        h3 {
+            font-size: 22px;
+            color: #2d1b69;
+            margin: 25px 0 12px;
+        }
+
+        .highlight-box {
+            background: #edeaff;
+            border-left: 6px solid #6c4fc7;
+            padding: 22px 28px;
+            border-radius: 14px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(108, 79, 199, 0.08);
+        }
+
+        /* ===== ГЛАВНАЯ ===== */
+        .hero {
+            background: linear-gradient(145deg, #2d1b69 0%, #5a3b9e 100%);
+            color: #fff;
+            padding: 60px 50px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 16px 40px rgba(45, 27, 105, 0.25);
+        }
+
+        .hero h1 {
+            color: #fff;
+            font-size: 44px;
+            margin-bottom: 16px;
+        }
+        .hero h1 span {
+            color: #f7c948;
+        }
+
+        .hero p {
+            font-size: 19px;
+            opacity: 0.92;
+            max-width: 700px;
+            margin: 10px auto 0;
+            line-height: 1.7;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin: 30px 0;
+        }
+
+        .benefit-card {
+            background: #ffffff;
+            padding: 28px 18px 24px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(45, 27, 105, 0.06);
+            text-align: center;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(108, 79, 199, 0.08);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 36px rgba(45, 27, 105, 0.12);
+            border-color: #c7b6f0;
+        }
+
+        .benefit-card .icon-img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .benefit-card h4 {
+            font-size: 19px;
+            color: #2d1b69;
+            margin-bottom: 6px;
+        }
+        .benefit-card p {
+            color: #4a4a5e;
+            font-size: 15px;
+        }
+
+        /* ===== КАРЬЕРА ===== */
+        .vacancy-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin: 28px 0;
+        }
+
+        .vacancy-item {
+            background: #fff;
+            padding: 24px 18px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            border: 1px solid #edeaff;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .vacancy-item:hover {
+            border-color: #b7a2e6;
+            box-shadow: 0 10px 28px rgba(45, 27, 105, 0.08);
+        }
+        .vacancy-item .icon-img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 10px;
+        }
+        .vacancy-item h4 {
+            color: #2d1b69;
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .vacancy-item p {
+            color: #55556b;
+            font-size: 14px;
+        }
+
+        /* ===== НОВОСТИ ===== */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .news-item {
+            background: #fff;
+            padding: 28px 32px;
+            border-radius: 20px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+            border-left: 6px solid #f7c948;
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            transition: 0.2s;
+        }
+        .news-item:hover {
+            box-shadow: 0 12px 32px rgba(45, 27, 105, 0.08);
+        }
+        .news-item .news-img {
+            width: 130px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 14px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        .news-item .news-content {
+            flex: 1;
+        }
+        .news-item .date {
+            color: #8a7ab3;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .news-item h3 {
+            margin: 8px 0 10px;
+            color: #1e1e2f;
+        }
+        .news-item p {
+            color: #4a4a5e;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .contact-card {
+            background: #fff;
+            padding: 32px 20px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            text-align: center;
+            border: 1px solid #edeaff;
+        }
+        .contact-card .icon-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .contact-card strong {
+            display: block;
+            color: #2d1b69;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .contact-card .value {
+            font-size: 18px;
+            color: #1e1e2f;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            background: #1a0f3a;
+            color: #ccc6e0;
+            text-align: center;
+            padding: 32px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+        footer p {
+            margin: 4px 0;
+        }
+        footer a {
+            color: #f7c948;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            .header-wrapper {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            nav ul li a {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+            h1 { font-size: 30px; }
+            .hero { padding: 34px 20px; }
+            .news-item {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 22px 18px;
+            }
+            .news-item .news-img {
+                width: 100%;
+                height: 140px;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul li a {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            .vacancy-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mt-20 { margin-top: 20px; }
+        .text-center { text-align: center; }
+        .text-muted { color: #6a6a82; }
+    </style>
+</head>
+<body>
+
+<!-- ===== ШАПКА С МЕНЮ ===== -->
+<header>
+    <div class="container header-wrapper">
+        <div class="logo">
+            <img src="https://sun9-62.userapi.com/s/v1/ig2/LJWe5jOio0czhK8ntsXpHqr72QgxJ7HwvZJ8oY3cdlpfrZblDs6R2QCLWzwoWpX63gGzgQ0QBCC82UkKXFhzce0g.jpg?quality=95&as=32x18,48x27,72x40,108x60,160x89,240x134,360x201,480x268,540x302,640x358,720x403,1080x604,1280x716,1440x805,1695x948&from=bu&u=fy9_WlfcStTCZYivnaIpXWa6w84s1szsYh8GEzqcbHY&cs=1280x0" alt="EducationPro Logo">
+            <span>Edu</span>Pro
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active" data-page="home">Главная</a></li>
+                <li><a href="#" data-page="career">Карьера</a></li>
+                <li><a href="#" data-page="news">Новости</a></li>
+                <li><a href="#" data-page="contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+<main>
+    <div class="container">
+
+        <!-- ===== СТРАНИЦА: ГЛАВНАЯ ===== -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <h1>Добро пожаловать в <span>EducationPro</span>!</h1>
+                <p>Портал дополнительного образования и повышения квалификации. Курсы, семинары и мастер-классы для эффективного и комфортного профессионального роста.</p>
+            </div>
+
+            <h2>Почему выбирают EducationPro</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <img class="icon-img" src="https://sun9-39.userapi.com/s/v1/ig2/7QmYN67_Lw1TfadjTluBedh0M40Gow-uOA4GjOOywx6Js9uK6GEHi-HTy-I3uvowvnu7GWyOR_s2T2AohVbn3CJS.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x271,540x305,640x361,720x406,1080x609,1280x722,1440x812,1697x957&from=bu&cs=1280x0" alt="Практикоориентированность">
+                    <h4>🎯 Практика</h4>
+                    <p>Программы обучения, основанные на реальных кейсах.</p>
+                </div>
+                <div class="benefit-card">
+                    <img class="icon-img" src="https://sun9-67.userapi.com/s/v1/ig2/f0O65Ct6GXfEXN6zo7iXa9_1Q3sgn4mqY2IcdJHVFxY6HgytZa5sKBYPdSc5-uX-vPalGkmyOT_zmgKw3MY5MWSX.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&cs=1280x0" alt="Опытные преподаватели">
+                    <h4>👨‍🏫 Эксперты</h4>
+                    <p>Занятия ведут практики с многолетним стажем.</p>
+                </div>
+                <div class="benefit-card">
+                    <img class="icon-img" src="https://sun9-62.userapi.com/s/v1/ig2/LJWe5jOio0czhK8ntsXpHqr72QgxJ7HwvZJ8oY3cdlpfrZblDs6R2QCLWzwoWpX63gGzgQ0QBCC82UkKXFhzce0g.jpg?quality=95&as=32x18,48x27,72x40,108x60,160x89,240x134,360x201,480x268,540x302,640x358,720x403,1080x604,1280x716,1440x805,1695x948&from=bu&u=fy9_WlfcStTCZYivnaIpXWa6w84s1szsYh8GEzqcbHY&cs=1280x0" alt="Дипломы и сертификаты">
+                    <h4>📜 Сертификаты</h4>
+                    <p>Документы установленного образца после обучения.</p>
+                </div>
+                <div class="benefit-card">
+                    <img class="icon-img" src="https://sun9-39.userapi.com/s/v1/ig2/7QmYN67_Lw1TfadjTluBedh0M40Gow-uOA4GjOOywx6Js9uK6GEHi-HTy-I3uvowvnu7GWyOR_s2T2AohVbn3CJS.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x271,540x305,640x361,720x406,1080x609,1280x722,1440x812,1697x957&from=bu&cs=1280x0" alt="Индивидуальный подход">
+                    <h4>🧑‍🎓 Индивидуально</h4>
+                    <p>Персональные консультации и траектория развития.</p>
+                </div>
+                <div class="benefit-card">
+                    <img class="icon-img" src="https://sun9-67.userapi.com/s/v1/ig2/f0O65Ct6GXfEXN6zo7iXa9_1Q3sgn4mqY2IcdJHVFxY6HgytZa5sKBYPdSc5-uX-vPalGkmyOT_zmgKw3MY5MWSX.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&cs=1280x0" alt="Дистанционный формат">
+                    <h4>💻 Дистанционно</h4>
+                    <p>Учитесь из любой точки мира без отрыва от работы.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p style="font-size:18px; font-weight:500;">Начните карьеру своей мечты или поднимитесь на ступень выше с <strong>EducationPro</strong>!</p>
+            </div>
+
+            <!-- Дополнительный блок "Преимущества обучения у нас" -->
+            <h2>Преимущества обучения у нас</h2>
+            <div class="benefits-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+                <div class="benefit-card" style="border-top: 4px solid #f7c948;">
+                    <img class="icon-img" src="https://sun9-62.userapi.com/s/v1/ig2/LJWe5jOio0czhK8ntsXpHqr72QgxJ7HwvZJ8oY3cdlpfrZblDs6R2QCLWzwoWpX63gGzgQ0QBCC82UkKXFhzce0g.jpg?quality=95&as=32x18,48x27,72x40,108x60,160x89,240x134,360x201,480x268,540x302,640x358,720x403,1080x604,1280x716,1440x805,1695x948&from=bu&u=fy9_WlfcStTCZYivnaIpXWa6w84s1szsYh8GEzqcbHY&cs=1280x0" alt="Индивидуальный подход">
+                    <h4>🧑‍💼 Индивидуальный подход</h4>
+                    <p>Каждому студенту — персональные консультации и помощь в выборе траектории.</p>
+                </div>
+                <div class="benefit-card" style="border-top: 4px solid #f7c948;">
+                    <img class="icon-img" src="https://sun9-39.userapi.com/s/v1/ig2/7QmYN67_Lw1TfadjTluBedh0M40Gow-uOA4GjOOywx6Js9uK6GEHi-HTy-I3uvowvnu7GWyOR_s2T2AohVbn3CJS.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x271,540x305,640x361,720x406,1080x609,1280x722,1440x812,1697x957&from=bu&cs=1280x0" alt="Практикоориентированность">
+                    <h4>📊 Практикоориентированность</h4>
+                    <p>Курсы разработаны с работодателями, содержат актуальные кейсы.</p>
+                </div>
+                <div class="benefit-card" style="border-top: 4px solid #f7c948;">
+                    <img class="icon-img" src="https://sun9-67.userapi.com/s/v1/ig2/f0O65Ct6GXfEXN6zo7iXa9_1Q3sgn4mqY2IcdJHVFxY6HgytZa5sKBYPdSc5-uX-vPalGkmyOT_zmgKw3MY5MWSX.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&cs=1280x0" alt="Доступность формата">
+                    <h4>🌐 Доступность формата</h4>
+                    <p>Большинство курсов доступно дистанционно, совмещайте с работой.</p>
+                </div>
+                <div class="benefit-card" style="border-top: 4px solid #f7c948;">
+                    <img class="icon-img" src="https://sun9-62.userapi.com/s/v1/ig2/LJWe5jOio0czhK8ntsXpHqr72QgxJ7HwvZJ8oY3cdlpfrZblDs6R2QCLWzwoWpX63gGzgQ0QBCC82UkKXFhzce0g.jpg?quality=95&as=32x18,48x27,72x40,108x60,160x89,240x134,360x201,480x268,540x302,640x358,720x403,1080x604,1280x716,1440x805,1695x948&from=bu&u=fy9_WlfcStTCZYivnaIpXWa6w84s1szsYh8GEzqcbHY&cs=1280x0" alt="Опытные педагоги">
+                    <h4>👨‍🏫 Опытные педагоги</h4>
+                    <p>Высококвалифицированные специалисты с подтвержденным опытом.</p>
+                </div>
+                <div class="benefit-card" style="border-top: 4px solid #f7c948;">
+                    <img class="icon-img" src="https://sun9-39.userapi.com/s/v1/ig2/7QmYN67_Lw1TfadjTluBedh0M40Gow-uOA4GjOOywx6Js9uK6GEHi-HTy-I3uvowvnu7GWyOR_s2T2AohVbn3CJS.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x271,540x305,640x361,720x406,1080x609,1280x722,1440x812,1697x957&from=bu&cs=1280x0" alt="Возможности трудоустройства">
+                    <h4>💼 Трудоустройство</h4>
+                    <p>Программы согласованы с работодателями, шансы на успех выше.</p>
+                </div>
+            </div>
+            <p class="text-center" style="font-size:20px; margin:30px 0 10px; font-weight:600; color:#2d1b69;">Повысьте квалификацию и двигайтесь вперед с EducationPro!</p>
+        </section>
+
+        <!-- ===== СТРАНИЦА: КАРЬЕРА ===== -->
+        <section id="page-career" class="page">
+            <h1>Карьера у нас</h1>
+            <p style="font-size:18px; color: #3d3d57;">Образование — залог успеха в современном мире. Работаете ли вы инженером, врачом, юристом или специалистом в области маркетинга, дополнительные знания помогут продвинуться по карьерной лестнице и раскрыть новые горизонты.</p>
+
+            <div class="highlight-box">
+                <p><strong>EducationPro</strong> приглашает преподавателей и методистов, заинтересованных в создании качественных курсов и программ переподготовки. У нас предусмотрены выгодные условия сотрудничества и поддержка в реализации собственных идей.</p>
+            </div>
+
+            <h2>Актуальные вакансии</h2>
+            <div class="vacancy-list">
+                <div class="vacancy-item">
+                    <img class="icon-img" src="https://sun9-67.userapi.com/s/v1/ig2/f0O65Ct6GXfEXN6zo7iXa9_1Q3sgn4mqY2IcdJHVFxY6HgytZa5sKBYPdSc5-uX-vPalGkmyOT_zmgKw3MY5MWSX.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&cs=1280x0" alt="Преподаватель IT">
+                    <h4>🧑‍🏫 Преподаватель IT</h4>
+                    <p>Опыт от 3 лет, знание Python, Java или Data Science.</p>
+                </div>
+                <div class="vacancy-item">
+                    <img class="icon-img" src="https://sun9-62.userapi.com/s/v1/ig2/LJWe5jOio0czhK8ntsXpHqr72QgxJ7HwvZJ8oY3cdlpfrZblDs6R2QCLWzwoWpX63gGzgQ0QBCC82UkKXFhzce0g.jpg?quality=95&as=32x18,48x27,72x40,108x60,160x89,240x134,360x201,480x268,540x302,640x358,720x403,1080x604,1280x716,1440x805,1695x948&from=bu&u=fy9_WlfcStTCZYivnaIpXWa6w84s1szsYh8GEzqcbHY&cs=1280x0" alt="Методист">
+                    <h4>📐 Методист</h4>
+                    <p>Разработка учебных планов и рабочих программ.</p>
+                </div>
+                <div class="vacancy-item">
+                    <img class="icon-img" src="https://sun9-39.userapi.com/s/v1/ig2/7QmYN67_Lw1TfadjTluBedh0M40Gow-uOA4GjOOywx6Js9uK6GEHi-HTy-I3uvowvnu7GWyOR_s2T2AohVbn3CJS.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x271,540x305,640x361,720x406,1080x609,1280x722,1440x812,1697x957&from=bu&cs=1280x0" alt="Менеджер по партнерам">
+                    <h4>🎯 Менеджер по партнерам</h4>
+                    <p>Поиск новых корпоративных клиентов и B2B-сотрудничество.</p>
+                </div>
+                <div class="vacancy-item">
+                    <img class="icon-img" src="https://sun9-67.userapi.com/s/v1/ig2/f0O65Ct6GXfEXN6zo7iXa9_1Q3sgn4mqY2IcdJHVFxY6HgytZa5sKBYPdSc5-uX-vPalGkmyOT_zmgKw3MY5MWSX.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&cs=1280x0" alt="SMM-менеджер">
+                    <h4>💻 SMM-менеджер</h4>
+                    <p>Ведение соцсетей, создание контента, таргетинг.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== СТРАНИЦА: НОВОСТИ ===== -->
+        <section id="page-news" class="page">
+            <h1>Новости</h1>
+            <div class="news-list">
+                <div class="news-item">
+                    <img class="news-img" src="https://sun9-62.userapi.com/s/v1/ig2/LJWe5jOio0czhK8ntsXpHqr72QgxJ7HwvZJ8oY3cdlpfrZblDs6R2QCLWzwoWpX63gGzgQ0QBCC82UkKXFhzce0g.jpg?quality=95&as=32x18,48x27,72x40,108x60,160x89,240x134,360x201,480x268,540x302,640x358,720x403,1080x604,1280x716,1440x805,1695x948&from=bu&u=fy9_WlfcStTCZYivnaIpXWa6w84s1szsYh8GEzqcbHY&cs=1280x0" alt="Новость 1">
+                    <div class="news-content">
+                        <div class="date">1 сентября 2026 года</div>
+                        <h3>Новые курсы: Управление проектами</h3>
+                        <p>Запускается серия специализированных курсов по управлению проектами для руководителей среднего и высшего звеньев. Программа разработана совместно с ведущими компаниями и учитывает реальные потребности рынка труда.</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <img class="news-img" src="https://sun9-39.userapi.com/s/v1/ig2/7QmYN67_Lw1TfadjTluBedh0M40Gow-uOA4GjOOywx6Js9uK6GEHi-HTy-I3uvowvnu7GWyOR_s2T2AohVbn3CJS.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x271,540x305,640x361,720x406,1080x609,1280x722,1440x812,1697x957&from=bu&cs=1280x0" alt="Новость 2">
+                    <div class="news-content">
+                        <div class="date">1 октября 2026 года</div>
+                        <h3>Интерактивные лекции: Анализ больших данных</h3>
+                        <p>Начинаются ежемесячные бесплатные лекции по обработке и анализу больших данных. Занятия проводят эксперты-практики с многолетним опытом работы в компаниях-лидерах ИТ-отрасли.</p>
+                    </div>
+                </div>
+                <div class="news-item">
+                    <img class="news-img" src="https://sun9-67.userapi.com/s/v1/ig2/f0O65Ct6GXfEXN6zo7iXa9_1Q3sgn4mqY2IcdJHVFxY6HgytZa5sKBYPdSc5-uX-vPalGkmyOT_zmgKw3MY5MWSX.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&cs=1280x0" alt="Новость 3">
+                    <div class="news-content">
+                        <div class="date">1 ноября 2026 года</div>
+                        <h3>Международные стажировки</h3>
+                        <p>Образовательный портал запускает программу стажировок за границей для слушателей курсов английского языка. Студентам предоставляется возможность пройти практику в англоязычных странах и значительно повысить профессиональный уровень.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== СТРАНИЦА: КОНТАКТЫ ===== -->
+        <section id="page-contacts" class="page">
+            <h1>Контакты</h1>
+            <p style="font-size:18px; color: #3d3d57;">Любые вопросы, касающиеся учебы и консультаций, вы можете задать по следующим контактам:</p>
+
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <img class="icon-img" src="https://sun9-62.userapi.com/s/v1/ig2/LJWe5jOio0czhK8ntsXpHqr72QgxJ7HwvZJ8oY3cdlpfrZblDs6R2QCLWzwoWpX63gGzgQ0QBCC82UkKXFhzce0g.jpg?quality=95&as=32x18,48x27,72x40,108x60,160x89,240x134,360x201,480x268,540x302,640x358,720x403,1080x604,1280x716,1440x805,1695x948&from=bu&u=fy9_WlfcStTCZYivnaIpXWa6w84s1szsYh8GEzqcbHY&cs=1280x0" alt="Телефон">
+                    <strong>Телефон</strong>
+                    <div class="value">+7 (495) 123-45-67</div>
+                </div>
+                <div class="contact-card">
+                    <img class="icon-img" src="https://sun9-39.userapi.com/s/v1/ig2/7QmYN67_Lw1TfadjTluBedh0M40Gow-uOA4GjOOywx6Js9uK6GEHi-HTy-I3uvowvnu7GWyOR_s2T2AohVbn3CJS.jpg?quality=95&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x271,540x305,640x361,720x406,1080x609,1280x722,1440x812,1697x957&from=bu&cs=1280x0" alt="E-mail">
+                    <strong>E-mail</strong>
+                    <div class="value">info@educationpro.ru</div>
+                </div>
+                <div class="contact-card">
+                    <img class="icon-img" src="https://sun9-67.userapi.com/s/v1/ig2/f0O65Ct6GXfEXN6zo7iXa9_1Q3sgn4mqY2IcdJHVFxY6HgytZa5sKBYPdSc5-uX-vPalGkmyOT_zmgKw3MY5MWSX.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&cs=1280x0" alt="Адрес">
+                    <strong>Почтовый адрес</strong>
+                    <div class="value">Москва, ул. Петровка, д. 25</div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="text-align:center;">
+                <p style="font-size:18px;">Оставайтесь на связи с <strong>EducationPro</strong> и повышайте квалификацию профессионально и эффективно!</p>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<!-- ===== ПОДВАЛ ===== -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 EducationPro. Все права защищены.</p>
+        <p style="font-size:14px; opacity:0.7;">Демонстрационный экзамен · UTC +5</p>
+    </div>
+</footer>
+
+<!-- ===== JAVASCRIPT: НАВИГАЦИЯ (SPA) ===== -->
+<script>
+    (function() {
+        const navLinks = document.querySelectorAll('nav ul li a');
+        const pages = {
+            home: document.getElementById('page-home'),
+            career: document.getElementById('page-career'),
+            news: document.getElementById('page-news'),
+            contacts: document.getElementById('page-contacts')
+        };
+
+        function showPage(pageId) {
+            Object.values(pages).forEach(page => page.classList.remove('active'));
+            if (pages[pageId]) pages[pageId].classList.add('active');
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) link.classList.add('active');
+            });
+
+            history.pushState({ page: pageId }, '', '#' + pageId);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.dataset.page;
+                if (pageId) showPage(pageId);
+            });
+        });
+
+        window.addEventListener('popstate', function(e) {
+            if (e.state && e.state.page) {
+                showPage(e.state.page);
+            } else {
+                showPage('home');
+            }
+        });
+
+        const hash = window.location.hash.replace('#', '');
+        if (hash && pages[hash]) {
+            showPage(hash);
+        } else {
+            showPage('home');
+        }
+
+        window.addEventListener('hashchange', function() {
+            const newHash = window.location.hash.replace('#', '');
+            if (newHash && pages[newHash]) showPage(newHash);
+        });
+    })();
+</script>
+
+</body>
+</html>
